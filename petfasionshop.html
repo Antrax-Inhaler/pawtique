@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pawtique - Premium pet fashion for stylish pets and their owners"/>
+  <title>Pawtique | Premium Pet Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --panel: #f8f9fa;
+      --panel-2: #f1f3f5;
+      --muted: #5a6183;
+      --text: #1a1d28;
+      --brand: #ff6b8b;
+      --brand-2: #6a5af9;
+      --acc: #ffb800;
+      --success: #3dd68c;
+      --warning: #ffd166;
+      --radius: 16px;
+      --glass: rgba(255,255,255,.8);
+      --shadow-lg: 0 20px 60px rgba(35, 44, 150, 0.1);
+      --shadow-md: 0 10px 30px rgba(33,37,79,.08);
+      --shadow-sm: 0 4px 12px rgba(0,0,0,.05);
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; 
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      color: var(--text); 
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1200px, 90%); margin-inline: auto; }
+
+    /* Decorative elements */
+    .fashion-dots {
+      position: fixed; 
+      inset: 0; 
+      pointer-events: none; 
+      z-index: 0; 
+      opacity: .15;
+      background-image: 
+        radial-gradient(circle at 15% 25%, var(--brand) 2px, transparent 2px),
+        radial-gradient(circle at 85% 75%, var(--brand-2) 2px, transparent 2px),
+        radial-gradient(circle at 65% 15%, var(--acc) 2px, transparent 2px),
+        radial-gradient(circle at 25% 85%, var(--success) 2px, transparent 2px);
+    }
+
+    /* Header */
+    header {
+      position: sticky; 
+      top: 0; 
+      z-index: 1000; 
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.9); 
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav {
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      gap: 18px; 
+      padding: 16px 0;
+    }
+    .logo {
+      display: flex; 
+      align-items: center; 
+      gap: 10px; 
+      font-weight: 800; 
+      letter-spacing: .2px;
+      font-size: 1.5rem;
+    }
+    .logo .mark {
+      width: 36px; 
+      height: 36px; 
+      border-radius: 10px; 
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      display: grid; 
+      place-items: center; 
+      color: #fff; 
+      font-weight: 900;
+    }
+    .nav .links {
+      display: flex;
+      gap: 6px;
+    }
+    .nav a.link {
+      opacity: .85; 
+      font-weight: 600; 
+      padding: 10px 14px; 
+      position: relative;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+    .nav a.link:hover {
+      opacity: 1;
+      color: var(--brand);
+    }
+    .nav a.link:after {
+      content: ""; 
+      position: absolute; 
+      left: 14px; 
+      right: 14px; 
+      bottom: 0; 
+      height: 2px; 
+      background: linear-gradient(90deg, var(--brand), var(--brand-2)); 
+      transform: scaleX(0); 
+      transform-origin: left; 
+      transition: .35s;
+    }
+    .nav a.link:hover:after { transform: scaleX(1); }
+    .nav .actions { display: flex; gap: 12px; align-items: center; }
+    .btn {
+      border: none; 
+      cursor: pointer; 
+      padding: 10px 18px; 
+      border-radius: 12px; 
+      font-weight: 600; 
+      transition: all 0.3s ease;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2)); 
+      color: #fff; 
+      box-shadow: var(--shadow-md);
+    }
+    .btn.primary:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-2px);
+    }
+    .btn.ghost {
+      background: transparent; 
+      border: 1px solid rgba(0,0,0,.12); 
+      color: var(--text);
+    }
+    .btn.ghost:hover {
+      background: rgba(0,0,0,.03);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .cart-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: white;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+      padding: 0px !important;
+    }
+    .hero-content {
+      position: relative;
+      padding: 80px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .hero-text {
+      max-width: 520px;
+    }
+    .eyebrow {
+      display: inline-flex; 
+      align-items: center; 
+      gap: 10px; 
+      padding: 6px 14px; 
+      border-radius: 999px; 
+      background: rgba(0,0,0,.04); 
+      border: 1px solid rgba(0,0,0,.08); 
+      font-size: 12px; 
+      letter-spacing: .3px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .eyebrow .dot {
+      width: 8px; 
+      height: 8px; 
+      border-radius: 50%; 
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    }
+    h1 {
+      font-size: clamp(36px, 5.5vw, 64px); 
+      line-height: 1.1; 
+      margin: 16px 0; 
+      font-weight: 800;
+    }
+    .lead {
+      font-size: clamp(16px, 2vw, 18px); 
+      color: var(--muted); 
+      line-height: 1.6;
+      max-width: 520px; 
+      margin: 0 0 30px;
+    }
+    .cta {
+      display: flex; 
+      gap: 12px; 
+      flex-wrap: wrap; 
+      margin-top: 18px;
+    }
+    .hero-image {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-img-container {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-img-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .floating-tag {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    /* Section base */
+    section { position: relative; z-index: 1; padding: 90px 0; }
+    .section-title {
+      display: flex; 
+      align-items: end; 
+      justify-content: space-between; 
+      gap: 16px; 
+      margin-bottom: 40px;
+    }
+    .section-title h2 {
+      font-size: clamp(28px, 4vw, 40px); 
+      margin: 0;
+      font-weight: 800;
+    }
+    .kicker {
+      color: var(--muted); 
+      font-weight: 600; 
+      letter-spacing: .2px;
+      font-size: 0.95rem;
+    }
+    .view-all {
+      color: var(--brand);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Features grid */
+    .grid { display: grid; gap: 24px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    @media (max-width: 980px) { .grid.cols-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) { .grid.cols-3, .grid.cols-4 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0,0,0,.1);
+    }
+    .icon-badge {
+      width: 54px; 
+      height: 54px; 
+      border-radius: 14px; 
+      display: grid; 
+      place-items: center; 
+      background: linear-gradient(135deg, var(--brand), var(--brand-2)); 
+      color: #fff; 
+      font-weight: 900; 
+      box-shadow: var(--shadow-md);
+      margin-bottom: 16px;
+      font-size: 1.5rem;
+    }
+
+    /* Product cards */
+    .product {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    .product-img {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .product:hover .product-img img {
+      transform: scale(1.05);
+    }
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--brand);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .product-info {
+      padding: 16px;
+    }
+    .product-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .product-category {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .current-price {
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .original-price {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 14px;
+    }
+    .discount {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .product-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .product-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,.1);
+      background: white;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .product-btn:hover {
+      background: var(--panel);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .wishlist-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,.1);
+      background: white;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .wishlist-btn:hover {
+      background: var(--panel);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* Collection banner */
+    .collection-banner {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #6a5af9 0%, #ff6b8b 100%);
+      padding: 60px;
+      color: white;
+      margin: 60px 0;
+    }
+    .collection-content {
+      max-width: 500px;
+    }
+    .collection-banner h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      margin-bottom: 16px;
+    }
+    .collection-banner p {
+      margin-bottom: 24px;
+      opacity: 0.9;
+    }
+    .collection-img {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      height: 100%;
+      max-width: 50%;
+      object-fit: cover;
+    }
+
+    /* Testimonials */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: var(--shadow-sm);
+    }
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .testimonial-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .testimonial-name {
+      font-weight: 600;
+    }
+    .testimonial-role {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .stars {
+      color: var(--acc);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .testimonial-text {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+      border-radius: 24px;
+      padding: 60px;
+      text-align: center;
+      margin: 60px 0;
+    }
+    .newsletter h2 {
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 16px;
+    }
+    .newsletter p {
+      color: var(--muted);
+      max-width: 500px;
+      margin: 0 auto 24px;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: 0 auto;
+      gap: 12px;
+    }
+    .newsletter-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: white;
+      font-family: inherit;
+    }
+    .newsletter-btn {
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Footer */
+    footer {
+      padding: 60px 0 30px;
+      background: var(--panel);
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+    @media (max-width: 980px) { .footer-grid { grid-template-columns: 1fr 1fr; } } 
+    @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .social-links {
+      display: flex;
+      gap: 12px;
+    }
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: white;
+      border: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+    .social-link:hover {
+      background: var(--brand);
+      color: white;
+      transform: translateY(-2px);
+    }
+    .footer-heading {
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+    .footer-links {
+      display: grid;
+      gap: 12px;
+    }
+    .footer-link {
+      color: var(--muted);
+      transition: all 0.2s ease;
+    }
+    .footer-link:hover {
+      color: var(--brand);
+    }
+    .footer-bottom {
+      margin-top: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(0,0,0,.06);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .payment-methods {
+      display: flex;
+      gap: 8px;
+    }
+    .payment-method {
+      width: 40px;
+      height: 24px;
+      border-radius: 4px;
+      background: white;
+      border: 1px solid rgba(0,0,0,.08);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+
+    /* Mobile nav */
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: var(--panel);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    
+    /* Mobile drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 1001;
+      display: none;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+    .mobile-drawer.open {
+      display: block;
+      opacity: 1;
+    }
+    .drawer-content {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(86%, 360px);
+      background: var(--bg);
+      transform: translateX(110%);
+      transition: transform 0.4s ease;
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .mobile-drawer.open .drawer-content {
+      transform: none;
+    }
+    .drawer-inner {
+      display: grid;
+      gap: 12px;
+      padding-top: 30px;
+    }
+    .drawer-inner a {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: var(--panel);
+      display: block;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .drawer-inner a:hover {
+      background: var(--brand);
+      color: white;
+    }
+    .close-drawer {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,.12);
+      background: var(--panel);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    
+    @media (max-width: 900px) {
+      .nav .links { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-image { order: -1; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+    }
+
+    /* Reveal on scroll */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: .6s cubic-bezier(.2,.8,.2,1);
+    }
+    [data-reveal].in-view {
+      opacity: 1;
+      transform: none;
+    }
+    /* Contact Section Styles */
+.contact-section {
+  position: relative;
+  padding: 90px 0;
+  background: var(--panel);
+  border-top: 1px solid rgba(0,0,0,.06);
+}
+
+.contact-container {
+  width: min(1200px, 90%);
+  margin-inline: auto;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-kicker {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: .2px;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.contact-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.contact-subtitle {
+  color: var(--muted);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 40px;
+}
+
+@media (max-width: 900px) {
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-info {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.contact-methods {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.contact-method {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  flex-shrink: 0;
+  font-size: 1.2rem;
+}
+
+.contact-details h3 {
+  font-weight: 600;
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+.contact-details p, .contact-details a {
+  color: var(--muted);
+  transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: var(--brand);
+}
+
+.contact-social {
+  display: flex;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(0,0,0,.08);
+}
+
+.social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid rgba(0,0,0,.08);
+  display: grid;
+  place-items: center;
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  transform: translateY(-2px);
+}
+
+.contact-form {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(0,0,0,.06);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.12);
+  background: var(--panel);
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.1);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+  </style>
+</head>
+<body>
+  <div class="fashion-dots" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="mark">🐾</div>
+        <span>Pawtique</span>
+      </div>
+      <nav class="links" aria-label="Primary">
+        <a class="link" href="#new">New Arrivals</a>
+        <a class="link" href="#shop">Shop</a>
+        <a class="link" href="#collections">Collections</a>
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <div class="cart-btn">
+          🛒
+          <div class="cart-count">3</div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Open Menu">☰</button>
+      </div>
+    </div>
+    
+    <!-- Mobile drawer -->
+    <aside class="mobile-drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-content">
+        <button class="close-drawer" id="closeDrawer" aria-label="Close Menu">✕</button>
+        <div class="drawer-inner">
+          <a href="#new" onclick="closeDrawer()">New Arrivals</a>
+          <a href="#shop" onclick="closeDrawer()">Shop</a>
+          <a href="#collections" onclick="closeDrawer()">Collections</a>
+          <a href="#about" onclick="closeDrawer()">About</a>
+          <a href="#contact" onclick="closeDrawer()">Contact</a>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="dot"></span> New Summer Collection</div>
+          <h1>Fashion That <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Wags</span> Tails</h1>
+          <p class="lead">Premium pet fashion for the stylish pup and their owner. Matching outfits, accessories, and everything for the fashion-forward pet.</p>
+          <div class="cta">
+            <a href="#shop" class="btn primary">Shop Collection</a>
+            <a href="#collections" class="btn ghost">View Lookbook</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-img-container">
+            <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1000&auto=format&fit=crop" alt="Dog wearing fashionable outfit" loading="eager">
+            <div class="floating-tag">Matching Sets Available</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+<section id="new">
+  <div class="container" data-reveal>
+    <div class="section-title">
+      <div>
+        <div class="kicker">Just Released</div>
+        <h2>New Arrivals</h2>
+      </div>
+      <a href="#shop" class="view-all">View all →</a>
+    </div>
+    <div class="grid cols-3">
+      <!-- Product 1 -->
+      <article class="product">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Dog in denim jacket" loading="lazy">
+          <div class="product-badge">New</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Urban Denim Jacket</h3>
+          <div class="product-category">Dog Apparel</div>
+          <div class="product-price">
+            <span class="current-price">$42.99</span>
+            <span class="original-price">$49.99</span>
+            <span class="discount">14% off</span>
+          </div>
+          <div class="product-actions">
+            <button class="product-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+      </article>
+      
+      <!-- Product 2 -->
+      <article class="product">
+        <div class="product-img">
+         <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Matching owner and pet outfits" loading="lazy">
+          <div class="product-badge">Bestseller</div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Matching Summer Set</h3>
+          <div class="product-category">Owner & Pet Bundle</div>
+          <div class="product-price">
+            <span class="current-price">$89.99</span>
+            <span class="original-price">$119.99</span>
+            <span class="discount">25% off</span>
+          </div>
+          <div class="product-actions">
+            <button class="product-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+      </article>
+      
+      <!-- Product 3 -->
+      <article class="product">
+        <div class="product-img">
+                        <img src="https://images.unsplash.com/photo-1551232864-3f0890e580d9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Cat bow tie">
+        </div>
+        <div class="product-info">
+          <h3 class="product-title">Designer Leather Collar</h3>
+          <div class="product-category">Accessories</div>
+          <div class="product-price">
+            <span class="current-price">$34.99</span>
+          </div>
+          <div class="product-actions">
+            <button class="product-btn">Add to Cart</button>
+            <button class="wishlist-btn">♡</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <!-- COLLECTION BANNER -->
+    <section id="collections">
+      <div class="container">
+        <div class="collection-banner">
+          <div class="collection-content">
+            <h2>Summer Vibes Collection</h2>
+            <p>Fresh patterns and lightweight fabrics perfect for sunny adventures. Matching outfits for you and your furry friend.</p>
+            <a href="#shop" class="btn primary" style="background: white; color: var(--brand);">Explore Collection</a>
+          </div>
+          <img src="https://images.unsplash.com/photo-1509205477838-a534e43b8493?q=80&w=500&auto=format&fit=crop" alt="Summer collection" class="collection-img" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="shop">
+      <div class="container" data-reveal>
+        <div class="section-title">
+          <div>
+            <div class="kicker">Shop By Category</div>
+            <h2>Find Perfect Styles</h2>
+          </div>
+          <a href="#shop" class="view-all">View all →</a>
+        </div>
+        <div class="grid cols-4">
+          <div class="card">
+            <div class="icon-badge">👕</div>
+            <h3>Apparel</h3>
+            <p>Jackets, shirts, and dresses for every occasion and season.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">🧢</div>
+            <h3>Accessories</h3>
+            <p>Collars, leashes, hats, and sunglasses to complete the look.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">👟</div>
+            <h3>Footwear</h3>
+            <p>Stylish and protective shoes for urban and outdoor adventures.</p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">👨‍👧</div>
+            <h3>Matching Sets</h3>
+            <p>Coordinated outfits for pets and their fashion-conscious owners.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section>
+      <div class="container" data-reveal>
+        <div class="section-title">
+          <div>
+            <div class="kicker">Happy Customers</div>
+            <h2>What Pet Owners Say</h2>
+          </div>
+          <div class="kicker">4.8/5 average rating</div>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Sarah M." loading="lazy">
+              </div>
+              <div>
+                <div class="testimonial-name">Sarah M.</div>
+                <div class="testimonial-role">Dog Mom</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"The matching set I bought for me and my golden retriever is incredible quality! We get compliments everywhere we go."</p>
+          </article>
+          <article class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Michael T." loading="lazy">
+              </div>
+              <div>
+                <div class="testimonial-name">Michael T.</div>
+                <div class="testimonial-role">Cat Dad</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Finally found fashionable accessories that actually fit my Persian cat properly. The quality is exceptional!"</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section>
+      <div class="container">
+        <div class="newsletter">
+          <h2>Join the Pack</h2>
+          <p>Subscribe to our newsletter for exclusive offers, new arrivals, and pet fashion tips.</p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email address" required>
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- CONTACT SECTION -->
+<section id="contact" class="contact-section" data-reveal>
+  <div class="contact-container">
+    <div class="contact-header">
+      <div class="contact-kicker">Get In Touch</div>
+      <h2 class="contact-title">We'd Love to Hear From You</h2>
+      <p class="contact-subtitle">Have questions about our products or need assistance? Reach out to our team—we're here to help you and your furry friend look fabulous!</p>
+    </div>
+    
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-methods">
+          <div class="contact-method">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-details">
+              <h3>Email Us</h3>
+              <a href="mailto:hello@pawtique.com">hello@pawtique.com</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">📞</div>
+            <div class="contact-details">
+              <h3>Call Us</h3>
+              <a href="tel:+11234567890">+1 (123) 456-7890</a>
+            </div>
+          </div>
+          
+          <div class="contact-method">
+            <div class="contact-icon">📍</div>
+            <div class="contact-details">
+              <h3>Visit Us</h3>
+              <p>123 Fashion Avenue<br>New York, NY 10001</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="contact-social">
+          <a href="#" class="social-link">ƒ</a>
+          <a href="#" class="social-link">𝕏</a>
+          <a href="#" class="social-link">ī</a>
+          <a href="#" class="social-link">P</a>
+        </div>
+      </div>
+      
+      <div class="contact-form">
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-control" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" class="form-control" required></textarea>
+          </div>
+          
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <div class="mark">🐾</div>
+            <span>Pawtique</span>
+          </div>
+          <p class="footer-desc">Premium pet fashion for the stylish pup and their owner. Making tails wag since 2020.</p>
+          <div class="social-links">
+            <a href="#" class="social-link">ƒ</a>
+            <a href="#" class="social-link">𝕏</a>
+            <a href="#" class="social-link">ī</a>
+            <a href="#" class="social-link">P</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Shop</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link">New Arrivals</a>
+            <a href="#" class="footer-link">Bestsellers</a>
+            <a href="#" class="footer-link">Sale</a>
+            <a href="#" class="footer-link">Collections</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Help</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link">FAQs</a>
+            <a href="#" class="footer-link">Shipping & Returns</a>
+            <a href="#" class="footer-link">Size Guide</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+        <div>
+          <h3 class="footer-heading">Company</h3>
+          <div class="footer-links">
+            <a href="#" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Sustainability</a>
+            <a href="#" class="footer-link">Careers</a>
+            <a href="#" class="footer-link">Press</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© <span id="year"></span> Pawtique. All rights reserved.</div>
+        <div class="payment-methods">
+          <div class="payment-method">Visa</div>
+          <div class="payment-method">MC</div>
+          <div class="payment-method">Pay</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile drawer functionality
+    const drawer = document.getElementById('drawer');
+    const hamburger = document.getElementById('hamburger');
+    const closeDrawerBtn = document.getElementById('closeDrawer');
+    
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden','true');
+      document.body.style.overflow = '';
+      
+      setTimeout(() => {
+        if(!drawer.classList.contains('open')) {
+          drawer.style.display = 'none';
+        }
+      }, 300);
+    }
+    
+    hamburger.addEventListener('click', () => {
+      drawer.style.display = 'block';
+      setTimeout(openDrawer, 10);
+    });
+    
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    
+    drawer.addEventListener('click', (e) => {
+      if(e.target === drawer) closeDrawer();
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { 
+        if(e.isIntersecting){ 
+          e.target.classList.add('in-view'); 
+          io.unobserve(e.target);
+        } 
+      });
+    }, { threshold: .15 });
+    
+    revealEls.forEach(el => io.observe(el));
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const target = document.getElementById(id);
+        if(target){ 
+          e.preventDefault(); 
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' }); 
+          if(drawer.classList.contains('open')) {
+            closeDrawer();
+          }
+        }
+      })
+    });
+    // Contact form handling
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Here you would normally handle form submission to your backend
+    // For now, we'll just show a confirmation message
+    alert('Thanks for your message! We\'ll get back to you soon.');
+    contactForm.reset();
+  });
+}
+  </script>
+</body>
+</html>
